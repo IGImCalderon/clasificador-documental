@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="same-origin">
+<title>Clasificador documental</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" integrity="sha384-HtMZLkYo+pR5/u7zCzXxMJP6QoNnQJt1qkHM0EaOPvGDIzaVZbmYr/TlvUZ/sKAg" crossorigin="anonymous">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#172d39;font:16px/1.5 "Segoe UI",sans-serif}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}button,a{font:inherit;cursor:pointer}button{border:0;background:none;color:inherit;padding:0}
+:focus-visible{outline:3px solid #c0770c;outline-offset:4px}a{color:#00685e;text-decoration:underline}
+.wrap{width:min(1120px,92%);margin:auto}header{background:white;border-bottom:1px solid #dce4e7}
+.bar,.row,.files li,.brand,.status{display:flex;align-items:center;gap:12px}.bar,.row,.files li{justify-content:space-between;flex-wrap:wrap}
+.bar{min-height:76px;padding:14px 0}.brand{font-size:20px;font-weight:700;letter-spacing:-.6px}
+.logo{display:grid;place-items:center;width:39px;height:39px;border-radius:11px;background:#006c60}
+.logo i,.folder{display:block;position:relative;border-radius:3px;background:white;width:21px;height:14px;top:2px}
+.logo i:before,.folder:before{position:absolute;content:"";width:48%;height:35%;top:-24%;left:0;background:inherit;border-radius:3px 3px 0 0}
+.status{font-size:14px;font-weight:600;gap:8px;color:#516676}.status:before{content:"";width:9px;height:9px;border-radius:50%;background:#c08418}
+.status.ready:before{background:#008368;box-shadow:0 0 0 4px #dcf4ee}
+main{padding:40px 0}h1{font-size:clamp(30px,4vw,42px);font-weight:700;line-height:1.16;letter-spacing:-1.5px}
+h2{font-size:20px;font-weight:700;letter-spacing:-.4px}h3{font-size:16px;font-weight:650}
+.sub,small,.muted{color:#516676}.sub{margin:10px 0 26px;font-size:17px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
+.card{border:1px solid #dce4e7;background:#fff;border-radius:19px;padding:26px;box-shadow:0 3px 8px #20334905}
+.drop{margin:20px 0;border:2px dashed #87b7ad;background:#f2faf8;border-radius:14px;text-align:center;padding:36px 12px 29px}
+.drop.over{background:#d7eee9;border-color:#007766}.drop h2{font-size:21px}.drop p{margin:5px 0 18px;color:#45625e}
+.art{position:relative;width:93px;height:72px;margin:0 auto 18px}
+.art i,.art b,.art em{position:absolute;border-radius:7px}
+.art i{width:73px;height:49px;left:7px;top:15px;background:#00685e;transform:rotate(-8deg)}
+.art b{width:52px;height:58px;top:2px;left:24px;background:repeating-linear-gradient(#fff 0 8px,#c6dfdb 8px 11px);border:6px solid white;box-shadow:0 0 0 1px #b5d5cf;transform:rotate(9deg)}
+.art em{width:79px;height:41px;top:29px;left:9px;background:linear-gradient(130deg,#48bea6,#0a897d);transform:skew(-9deg);box-shadow:0 6px 10px #0b594722}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #006c60;border-radius:10px;background:#006c60;color:white;font-weight:650;padding:12px 21px;text-decoration:none}
+.btn:hover{background:#00564c}.secondary{background:white;color:#00675e}.secondary:hover{background:#e5f6f1}
+.btn:disabled{background:#e5ebee;color:#556875;border-color:#e5ebee;cursor:default}
+#submit{width:100%;font-size:17px;margin-top:18px}.limit{font-size:14px;text-align:center}
+.files{padding:0;margin:0;list-style:none}.files li{border-top:1px solid #e4e9ec;padding:12px 0;flex-wrap:nowrap;font-size:15px}
+.filename{flex:1;overflow-wrap:anywhere}.type{font-size:11px;font-weight:bold;letter-spacing:.3px;background:#edf2fb;color:#345779;padding:6px;border-radius:6px}
+.link{font-size:14px;color:#00685e;font-weight:650;text-decoration:underline}
+aside ol{padding:0;margin:18px 0 0;list-style:none;counter-reset:step}aside li{display:flex;gap:13px;margin:18px 0;color:#45606a;font-size:15px}
+aside li:before{counter-increment:step;content:counter(step);background:#e4f5ef;color:#00685e;border-radius:50%;flex:0 0 29px;height:29px;display:grid;place-items:center;font-weight:bold}
+aside strong{display:block;color:#172d39;font-size:16px;margin-bottom:3px}
+details{border-top:1px solid #dce4e7;padding-top:16px;font-size:14px}summary{cursor:pointer;color:#00685e;font-weight:650}details p{margin-top:10px}
+.privacy{margin:16px 8px;font-size:14px;color:#516676}.notice{padding:15px 18px;margin:14px 0;border-radius:10px;background:#fff2dc;color:#754407;overflow-wrap:anywhere}
+#busy{padding:32px 0;overflow-wrap:anywhere}progress{display:block;width:100%;accent-color:#007668;height:16px;margin:20px 0}
+table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;padding:14px 12px;vertical-align:top;border-bottom:1px solid #e4e9ec;overflow-wrap:anywhere}
+th{font-weight:650}thead th{font-size:14px;color:#516676}thead th:first-child{width:33%}
+.group th{background:#e4f5ef;color:#075e50}.group.g2 th{background:#e8effe;color:#28508d}.group.g3 th{background:#f1eafc;color:#603f90}
+.folder{display:inline-block;background:currentColor;margin:0 12px 0 2px;opacity:.8}
+.result{margin-top:20px}.result details{margin-top:9px;border:none;padding:0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.card{padding:18px}main{padding:24px 0}.bar{gap:8px}.drop h2{font-size:18px}th,td{padding:10px 6px;font-size:14px}.row .btn{flex-grow:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><span class="logo" aria-hidden="true"><i></i></span>Clasificador documental</div>
+<span class="status" id="status" role="status">Comprobando el servicio local…</span></div></header>
+<main class="wrap">
+<div id="service" class="notice" hidden></div>
+<div id="output" aria-live="polite">
+{% if groups %}
+<section id="results">
+<div class="row"><h1>{% if classified_count %}Documentos clasificados{% else %}Revisa tus documentos{% endif %}</h1>
+<a class="btn secondary" href="/">Clasificar otros archivos</a></div>
+<p class="sub">{{ classified_count }} de {{ total_count }} archivos clasificados.{% if token %} El enlace de descarga estará disponible durante una hora.{% endif %}</p>
+{% if failed %}<div class="notice"><h2>Archivos pendientes ({{ failed|length }})</h2>
+{% for name,message in failed %}<p><strong>{{ name }}</strong> · {{ message }}</p>{% endfor %}</div>{% endif %}
+{% if token %}<div class="card result">
+<div class="row"><h2>Archivos por reporte</h2><a class="btn" href="{% url 'download' token %}">↓ Descargar carpetas en ZIP</a></div>
+<table><thead><tr><th>Archivo</th><th>Motivo de la clasificación</th></tr></thead>
+{% for category,documents in groups %}<tbody>
+<tr class="group g{{ forloop.counter }}"><th scope="rowgroup" colspan="2"><i class="folder"></i>{{ category }} ({{ documents|length }})</th></tr>
+{% for document in documents %}<tr><td>{{ document.name }}</td><td>{{ document.reason }}
+<details><summary>Ver coincidencias de palabras</summary>Reporte 1 · {{ document.scores.0 }} % &nbsp; Reporte 2 · {{ document.scores.1 }} %<p>Estos valores miden similitud con palabras clave. La IA también considera el contexto.</p></details></td></tr>
+{% empty %}<tr><td colspan="2" class="muted">Sin archivos en esta carpeta.</td></tr>{% endfor %}
+</tbody>{% endfor %}</table></div>{% endif %}
+</section>
+{% endif %}
+{% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+</div>
+<section id="start" {% if groups %}hidden{% endif %}>
+<h1>Organiza tus documentos</h1>
+<p class="sub">Selecciona tus archivos y la IA local los separará en tres carpetas por tipo de reporte.</p>
+<div class="layout">
+<form class="card" method="post" enctype="multipart/form-data" action="/" id="form">
+{% csrf_token %}
+<div id="choose">
+<div class="row"><h2>Archivos para clasificar</h2><button type="button" class="link" id="clear" hidden>Quitar todos</button></div>
+<input id="input" type="file" multiple accept=".pdf,.docx,.txt" hidden>
+<div class="drop" id="drop">
+<div class="art" aria-hidden="true"><i></i><b></b><em></em></div>
+<h2>Arrastra tus archivos aquí</h2><p>PDF, Word (.docx) o texto (.txt)</p>
+<button type="button" class="btn secondary" id="pick">＋ Seleccionar archivos</button></div>
+<p class="limit muted" id="summary" aria-live="polite">Hasta 20 archivos · 10 MB por archivo · 75 MB en total</p>
+<ul class="files" id="list"></ul>
+<p id="warning" role="alert" class="notice" hidden></p>
+<button class="btn" id="submit" disabled>Clasificar documentos →</button>
+</div>
+<div id="busy" role="status" hidden><h2 id="stage">Preparando archivos…</h2>
+<p id="current"></p><progress id="meter"></progress><p class="muted">Deja abierta esta pestaña. Los documentos largos pueden tardar varios minutos.</p></div>
+</form>
+<aside><div class="card"><h2>Cómo funciona</h2>
+<ol><li><div><strong>Elige tus archivos</strong>Puedes agregar varios y quitar cualquiera antes de empezar.</div></li>
+<li><div><strong>Haz clic en Clasificar</strong>La IA lee cada documento y explica por qué eligió ese reporte.</div></li>
+<li><div><strong>Descarga el ZIP</strong>Ábrelo y elige «Extraer todo» para ver las tres carpetas.</div></li></ol>
+<details><summary>¿Qué incluye cada reporte?</summary>
+<p><b>Reporte 1</b> · Administración, finanzas y contratación.</p>
+<p><b>Reporte 2</b> · Operación, seguimiento técnico y evaluación.</p>
+<p><b>Reporte 1 y 2</b> · Contenido sustancial de ambos tipos.</p>
+<p>Son criterios de ejemplo. Revisa el resultado antes de archivarlo.</p></details></div>
+<p class="privacy">La IA procesa los documentos en este equipo. Tus archivos originales se conservan.</p></aside>
+</div></section>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const files = [];
+const limit = 1024 * 1024;
+let ready = false;
+let sending = false;
+const input = byId('input');
+const drop = byId('drop');
+const submit = byId('submit');
+function warn(text) {
+  byId('warning').textContent = text;
+  byId('warning').hidden = !text;
+}
+function renderList() {
+  const list = byId('list');
+  list.replaceChildren();
+  files.forEach((file,index) => {
+    const row = document.createElement('li');
+    const type = document.createElement('span');
+    type.className = 'type';
+    type.textContent = file.name.split('.').pop().toUpperCase();
+    const name = document.createElement('span');
+    name.className = 'filename';
+    name.textContent = file.name;
+    const remove = document.createElement('button');
+    remove.className = 'link';
+    remove.type = 'button';
+    remove.textContent = 'Quitar';
+    remove.setAttribute('aria-label','Quitar ' + file.name);
+    remove.onclick = () => { files.splice(index,1); warn(''); renderList(); };
+    row.append(type,name,remove);
+    list.append(row);
+  });
+  byId('clear').hidden = !files.length;
+  byId('summary').textContent = files.length ?
+    files.length + ' de 20 archivos · ' + (files.reduce((n,f)=>n+f.size,0)/limit).toFixed(2) + ' de 75 MB' :
+    'Hasta 20 archivos · 10 MB por archivo · 75 MB en total';
+  byId('pick').textContent = files.length ? '＋ Agregar más archivos' : '＋ Seleccionar archivos';
+  submit.disabled = !ready || !files.length || sending;
+  submit.textContent = files.length ? 'Clasificar ' + files.length + (files.length === 1 ? ' archivo' : ' archivos') + ' →' : 'Clasificar documentos →';
+}
+function add(selection) {
+  if (sending) return;
+  const errors = [];
+  for (const file of selection) {
+    if (!/\.(pdf|docx|txt)$/i.test(file.name)) errors.push(file.name + ' requiere formato PDF, DOCX o TXT.');
+    else if (!file.size) errors.push(file.name + ' está vacío.');
+    else if (file.size > 10*limit) errors.push(file.name + ' supera 10 MB.');
+    else if (files.some(f=>f.name===file.name && f.size===file.size && f.lastModified===file.lastModified)) errors.push(file.name + ' ya está en la lista.');
+    else if (files.length>=20 || files.reduce((n,f)=>n+f.size,file.size)>75*limit) errors.push(file.name + ' excede el límite del lote.');
+    else files.push(file);
+  }
+  warn(errors.join(' '));
+  renderList();
+}
+byId('pick').onclick = () => input.click();
+input.onchange = () => { add(input.files); input.value=''; };
+byId('clear').onclick = () => { files.length=0; warn(''); renderList(); };
+document.ondragover = event => { event.preventDefault(); drop.classList.toggle('over',drop.contains(event.target)); };
+drop.ondragleave = () => drop.classList.remove('over');
+document.ondrop = event => { event.preventDefault(); drop.classList.remove('over'); if(drop.contains(event.target)) add(event.dataTransfer.files); };
+async function check() {
+  const label = byId('status');
+  const notice = byId('service');
+  let message = '';
+  try {
+    const data = await (await fetch('/estado/')).json();
+    ready = data.state==='ready';
+    if (!ready) message = data.state==='missing' ? 'Falta el modelo ' + data.model + '. Abre el iniciador y pulsa «Descargar modelo».' : 'Abre Ollama en el menú Inicio de Windows y vuelve a comprobar.';
+  } catch { ready=false; message='Abre el iniciador del clasificador para conectar con el servidor.'; }
+  label.textContent = ready ? 'IA local disponible' : 'IA pendiente';
+  label.classList.toggle('ready',ready);
+  notice.hidden = ready;
+  notice.textContent = message + ' ';
+  if (!ready) {
+    const retry = document.createElement('button');
+    retry.className='link'; retry.textContent='Volver a comprobar'; retry.onclick=check;
+    notice.append(retry);
+  }
+  renderList();
+}
+async function poll() {
+  try {
+    const data = await (await fetch('/progreso/')).json();
+    if (!sending || !data.stage) return;
+    byId('stage').textContent='Archivo '+data.position+' de '+files.length+' · '+data.stage;
+    byId('current').textContent=data.name;
+    if (files.length>1) {
+      byId('meter').max=files.length;
+      byId('meter').value=data.position-1;
+    }
+  } catch { /* El envío principal informa cualquier desconexión. */ }
+}
+byId('form').onsubmit = async event => {
+  event.preventDefault();
+  if (sending || !files.length || !ready) return;
+  sending=true;
+  byId('choose').hidden=true;
+  byId('busy').hidden=false;
+  const body = new FormData(event.target);
+  files.forEach(file=>body.append('documents',file));
+  const timer = setInterval(poll,1200);
+  try {
+    const response=await fetch('/',{method:'POST',body});
+    const page=new DOMParser().parseFromString(await response.text(),'text/html');
+    const results=page.getElementById('results');
+    if (!results) {
+      warn(page.querySelector('[role=alert]')?.textContent || (response.status===403 ? 'La sesión caducó. Recarga la página para empezar de nuevo.' : 'No se pudo procesar el lote. Inténtalo de nuevo.'));
+      return;
+    }
+    byId('output').replaceChildren(results);
+    byId('start').hidden=true;
+    results.tabIndex=-1;
+    results.focus();
+    window.scrollTo(0,0);
+  } catch { warn('Se perdió la conexión. Comprueba que el clasificador esté abierto y vuelve a intentarlo.'); }
+  finally { clearInterval(timer); sending=false; byId('choose').hidden=false; byId('busy').hidden=true; }
+};
+check();
+</script>
+</body></html>

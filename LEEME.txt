@@ -1,0 +1,50 @@
+CLASIFICADOR DOCUMENTAL  |  Servicio social
+Guía rápida para Windows de 64 bits (x64)
+
+PRIMER USO
+1. Haz clic derecho sobre el ZIP y elige Extraer todo. Usa una carpeta local
+   de ruta corta, por ejemplo C:\Apps, si tienes permisos de escritura.
+2. Abre la carpeta Clasificador y haz doble clic en Abrir clasificador.cmd.
+   Windows puede ocultar la extensión .cmd. Conserva la carpeta motor.
+3. Si el iniciador lo indica, instala Ollama desde su página oficial,
+   https://ollama.com/download/windows, abre Ollama y pulsa Volver a comprobar.
+4. Pulsa Descargar modelo si aparece el botón. La descarga de qwen3:4b
+   requiere internet y ocupa aproximadamente 2.5 GB. Espera a que termine.
+5. El navegador abrirá http://127.0.0.1:8001/. Mantén abierto el iniciador.
+
+USO DIARIO
+Abre Ollama y haz doble clic en Abrir clasificador. Selecciona documentos
+PDF con texto, Word .docx o TXT. Puedes agregar más archivos o quitarlos.
+Pulsa Clasificar. Los documentos largos se procesan por partes.
+Revisa el motivo de cada decisión. Descarga el ZIP y elige Extraer todo.
+Las carpetas Reporte_1, Reporte_2 y Reporte_1_y_2 contienen copias de los
+archivos clasificados. Los nombres largos o repetidos pueden abreviarse
+o recibir un sufijo. Los archivos pendientes se detallan en pantalla.
+Guarda el ZIP antes de cerrar el iniciador o comenzar otro lote.
+
+ALCANCE Y REVISIÓN
+Los criterios incluidos son ejemplos para una prueba piloto. Reporte 1
+cubre administración y finanzas. Reporte 2 cubre operación y seguimiento
+técnico. La categoría combinada requiere contenido sustancial de ambos.
+El área responsable debe validar estas reglas y revisar las decisiones.
+La afinidad léxica mide palabras coincidentes, no la precisión de la IA.
+
+LÍMITES Y AYUDA
+Máximo 20 archivos, 10 MiB por archivo, 75 MiB por lote. PDF de hasta
+150 páginas y texto extraído de hasta 120 000 bytes por documento.
+Si un escaneo carece de texto, aplica reconocimiento de texto (OCR).
+Si falla un documento largo, divídelo o inténtalo en un lote menor.
+Si Windows bloquea un archivo, pide al área de informática que revise
+el paquete. Si el navegador se cierra, pulsa Abrir en el navegador.
+
+DATOS
+Django y Ollama trabajan en el equipo. La página solicita los estilos de
+Tailwind a jsDelivr y cuenta con estilos propios para uso sin conexión.
+El iniciador utiliza %LOCALAPPDATA%\ClasificadorDocumental. La descarga
+caduca en una hora o al reiniciar. Los ZIP vencidos se limpian al volver
+a usar la aplicación. Las copias descargadas quedan bajo tu control.
+
+MANTENIMIENTO
+El código está incluido. Consulta README.md para la instalación manual.
+La carpeta motor contiene Python 3.12 y dependencias con sus licencias.
+Ollama y el modelo se obtienen por separado.

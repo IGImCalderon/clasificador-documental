@@ -1,0 +1,7 @@
+Django>=5.2.18,<5.3
+numpy>=2.2,<2.5
+numba>=0.68.1,<0.69
+pypdf>=7.4.0,<8
+defusedxml==0.7.1
+waitress>=3.0.2,<4
+

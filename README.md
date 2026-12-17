@@ -1,5 +1,7 @@
 # Clasificador documental
 
+[**Descargar el manual de usuario (PDF)**](https://github.com/IGImCalderon/clasificador-documental/releases/download/v1.0.0/Manual-de-usuario-Clasificador-documental.pdf)
+
 Aplicación de servicio social que organiza PDF, DOCX y TXT por tipo de reporte con IA local. Permite seleccionar varios archivos, seguir el progreso por documento, revisar la justificación de la clasificación y descargar las carpetas en un ZIP.
 
 ![Pantalla de selección de archivos del clasificador](docs/interfaz.png)
